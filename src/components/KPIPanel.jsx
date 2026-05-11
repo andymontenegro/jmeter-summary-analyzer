@@ -15,15 +15,15 @@ export function KPIPanel({ kpis }) {
 
   return (
     <div className="kpi-panel">
-      <KPICard title="Total CreateQuery" value={totalCQ} />
-      <KPICard title="100% Failed CQ" value={failedCQ} highlight={failedCQ > 0} />
-      <KPICard title="Mfg. No Success" value={noSuccessManufacturers} highlight={noSuccessManufacturers > 0} />
-      <KPICard title="Top Repeated ID" items={topRepeated} />
-      <KPICard title="Top Failing ID" items={topFailing} highlight={topFailing.length > 0} />
+      <KPICard title="Total CreateQuery" value={totalCQ} valueColor="var(--success-color)" />
+      <KPICard title="100% Failed CQ" value={failedCQ} valueColor={failedCQ > 0 ? "var(--error-color)" : "inherit"} />
+      <KPICard title="Mfg. No Success" value={noSuccessManufacturers} valueColor={noSuccessManufacturers > 0 ? "var(--error-color)" : "inherit"} />
       <KPICard 
         title="Largest (Avg. Bytes)" 
         value={largestByBytes ? `${fmtManufacturer(largestByBytes.manufacturer)}: ${formatBytes(largestByBytes.avgBytes)}` : '-'} 
       />
+      <KPICard title="Top Repeated ID" items={topRepeated} countColor="#a855f7" />
+      <KPICard title="Top Failing ID" items={topFailing} highlight={topFailing.length > 0} countColor="var(--error-color)" />
     </div>
   );
 }

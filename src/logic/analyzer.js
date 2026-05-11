@@ -85,7 +85,10 @@ export function analyzeData(rows) {
   const topRepeated = Object.entries(idCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
-    .map(([id, count]) => ({ id, count }));
+    .map(([id, count]) => {
+      const sample = cqRows.find(r => r.datasetId === id);
+      return { id, count, name: sample?.datasetName ?? '' };
+    });
 
   const failCounts = {};
   cqRows.filter(r => r.errorPct === 100).forEach(r => {
@@ -94,7 +97,10 @@ export function analyzeData(rows) {
   const topFailing = Object.entries(failCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
-    .map(([id, count]) => ({ id, count }));
+    .map(([id, count]) => {
+      const sample = cqRows.find(r => r.datasetId === id);
+      return { id, count, name: sample?.datasetName ?? '' };
+    });
 
   const largestByBytes = cqRows.length 
     ? [...cqRows].sort((a, b) => b.avgBytes - a.avgBytes)[0] 

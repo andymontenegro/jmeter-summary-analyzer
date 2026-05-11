@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { FileUpload } from './components/FileUpload';
 import { KPIPanel } from './components/KPIPanel';
 import { DataTable } from './components/DataTable';
+import { DatasetAccordion } from './components/DatasetAccordion';
 import { parseCSV } from './logic/csvParser';
 import { analyzeData } from './logic/analyzer';
 import { generatePDF } from './logic/pdfGenerator';
@@ -61,6 +62,8 @@ function App() {
               Export to PDF
             </button>
           </div>
+
+          <DatasetAccordion />
 
           <DataTable 
             title="CreateQuery - Failing Datasets (100% Error)"
